@@ -1,0 +1,269 @@
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+}
+
+.navbar-container {
+    background-color: #1f1f1f;
+    
+}
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.nav-item{
+  color: white;
+}
+
+.main-content {
+    
+    height: 100vh;
+    background-color: #1f1f1f;
+    color: white;
+}
+.new{
+text-decoration: none;
+margin-top: 10px ;
+display: flex;
+justify-content: center;
+}
+
+.content{
+    height: 100px;
+    width: 900px;
+    padding-left: 600px;
+    padding-top: 100px;
+}
+.side-bar {
+  position: fixed;
+  top: 90px;
+  left: 0;
+  height: 100vh;
+width: 20%;
+  background-color: #1f1f1f;
+ 
+}
+
+.cards{
+  background-color: black;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #121212;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #181818;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.brand {
+  color: #1db954;
+  margin-right: 20px;
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 15px;
+  transition: 0.3s;
+}
+.nav-link:hover {
+  color: #1db954;
+}
+
+.navbar-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-bar {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  width: 250px;
+}
+
+.btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  border: none;
+  font-weight: 500;
+}
+
+.browse-btn {
+  background: #1db954;
+  color: #fff;
+}
+
+.premium-btn {
+  background: #e50914;
+  color: #fff;
+}
+
+/* Layout */
+.layout {
+  display: flex;
+  padding-top: 60px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: #1f1f1f;
+  min-height: calc(100vh - 60px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ccc;
+  margin: 10px 0;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.sidebar-item:hover {
+  color: #1db954;
+}
+
+.sidebar-footer {
+  border-top: 1px solid #333;
+  padding-top: 20px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-pic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+/* Main Content */
+.main-content {
+  flex-grow: 1;
+  padding: 20px;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.carousel-img {
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.carousel-overlay {
+  position: absolute;
+  top: 20%;
+  left: 40px;
+}
+
+.carousel-overlay h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.carousel-overlay p {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+/* Sections */
+.section h2 {
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #181818;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-6px);
+  background: #222;
+}
+
+.card-img {
+  width: 100%;
+  height: 150px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  object-fit: cover;
+}
+
+/* Play Button Overlay */
+.play-btn {
+  position: absolute;
+  top: 45%;
+  left: 45%;
+  font-size: 28px;
+  color: white;
+  background: #1db954;
+  padding: 12px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: 0.3s;
+}
+.card:hover .play-btn {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 12px;
+  background: #181818;
+  margin-top: 20px;
+}
