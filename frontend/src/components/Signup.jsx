@@ -19,7 +19,8 @@ const Signup = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:5000/api/user/signup", formData);
+      const res = await axios.post("http://localhost:5001/api/users/signup", formData);
+
       alert("User registered successfully!");
       console.log(res.data);
  localStorage.setItem("firstName", res.data.user.firstName);

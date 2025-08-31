@@ -2,11 +2,38 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./signup.css";
 import image from "./image.png";
+import Player from "./Player";
+import SongCard from "./SongCard";
+import Songs from "./Songs";
+const songs = [
+  {
+    id: 1,
+    title: "Shape of You",
+    artist: "Ed Sheeran",
+    image: "https://i.scdn.co/image/ab67616d0000b2731234abcd5678efgh",
+    url: "https://p.scdn.co/mp3-preview/abcd1234.mp3", // demo url
+  },
+  {
+    id: 2,
+    title: "Blinding Lights",
+    artist: "The Weeknd",
+    image: "https://i.scdn.co/image/ab67616d0000b2735678abcd1234efgh",
+    url: "https://p.scdn.co/mp3-preview/efgh5678.mp3",
+  },
+  {
+    id: 3,
+    title: "Levitating",
+    artist: "Dua Lipa",
+    image: "https://i.scdn.co/image/ab67616d0000b27390ab12cd34ef56gh",
+    url: "https://p.scdn.co/mp3-preview/ijkl91011.mp3",
+  },
+];
 
 const Page = () => {
   const [firstName, setFirstName] = useState("");
 const [loading, setLoading] = useState(true); // avoid content flash before redirect
- 
+
+  
   const navigate = useNavigate();
   // In your logout handler (for example, in Page.jsx)
 const handleLogout = () => {
@@ -33,6 +60,7 @@ const handleLogout = () => {
    
   return (
     <div>
+   
       {/* Navbar */}
       <div className="navbar-container">
         <nav className="navbar navbar-expand-lg bg-gray fixed-top">
@@ -97,6 +125,23 @@ const handleLogout = () => {
                   >
                     Explore Premium
                   </a>
+                  
+                </li>
+
+                  <li className="nav-item">
+                  <a
+                    className="nav-link text-white"
+                    href="/upload"
+                    style={{
+                      background: "green",
+                      borderRadius: "6px",
+                      padding: "6px 16px",
+                      marginRight: "8px",
+                    }}
+                  >
+                   upload song
+                  </a>
+                  
                 </li>
                 <li className="nav-item">
                   <a className="nav-link text-white" href="/login"></a>
@@ -188,6 +233,8 @@ const handleLogout = () => {
         </div>
 
         {/* Main Area */}
+
+
         <div
           className="main-area"
           style={{
@@ -326,6 +373,13 @@ const handleLogout = () => {
                     </p>
                   </div>
 
+      <div style={{ padding: "20px" }}>
+      <h2 style={{ color: "#fff" }}>Trending Songs</h2>
+      {songs.map((song) => (
+        <SongCard key={song.id} song={song} />
+      ))}
+    </div> 
+   
                   <div className="col-lg-4">
                     <svg
                       aria-label="Placeholder"
@@ -551,6 +605,8 @@ const handleLogout = () => {
           </p>
         </div>
       </footer>
+
+      <Player/>
     </div>
   );
 };

@@ -1,27 +1,33 @@
-require("dotenv").config();
-const express = require("express");
-const bodyParser = require("body-parser");
-const cors = require("cors");
-const connectToDB = require("./db");
-const mongoose = require("mongoose");   
+import dotenv from "dotenv";
+import express from "express";
+import bodyParser from "body-parser";
+import cors from "cors";
+import connectToDB from "./db.js";
+import routes from "./routes/index.js";
 
+dotenv.config();
 const app = express();
 
-// Connect MongoDB
+// ✅ Connect MongoDB
 connectToDB();
 
-// Middleware
-app.use(cors()); // allow frontend (3000) to talk to backend (5000)
-app.use(bodyParser.json()); // parse JSON body
+// ✅ Middleware
+app.use(cors());
+app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-// Routes
-const userRoutes = require("./routes/User");
-app.use("/api/user", userRoutes);
+// ✅ Central routes
+app.use("/api", routes);
 
-// Health check route
+// ✅ Health check
 app.get("/", (req, res) => {
   res.send("Backend is working 🚀");
 });
 
-module.exports = app;
+// ✅ Start server
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`✅ Server running on http://localhost:${PORT}`);
+});
+
+export default app;

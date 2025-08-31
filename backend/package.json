@@ -2,6 +2,7 @@
   "name": "backend",
   "version": "1.0.0",
   "main": "index.js",
+    "type": "module",
   "scripts": {
     "start": "node server.js"
   },
@@ -15,11 +16,15 @@
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
     "express-fileupload": "^1.5.2",
+    "express-router": "^0.0.1",
     "http": "^0.0.1-security",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.18.0",
     "multer": "^2.0.2",
     "node": "^24.6.0",
-    "react-icons": "^5.5.0"
+    "react-icons": "^5.5.0",
+    "router": "^2.2.0"
   }
 }
+
+

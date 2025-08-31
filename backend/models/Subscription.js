@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 const subscriptionSchema = new mongoose.Schema({
@@ -21,5 +22,5 @@ const subscriptionSchema = new mongoose.Schema({
 
   autoRenew: { type: Boolean, default: false }
 }, { timestamps: true });
-
-export default mongoose.model("Subscription", subscriptionSchema);
+const Subscription = mongoose.model("Subscription", subscriptionSchema);
+export default Subscription;

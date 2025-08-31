@@ -1,33 +1,35 @@
-const express = require("express");
-const Router = express.Router();
-const bcrypt = require("bcrypt");
-const cloudinary = require("cloudinary").v2;
-const mongoose = require("mongoose");
-const jwt = require("jsonwebtoken");
-const multer = require("multer");
-const fs = require("fs");
+import express from "express";
 
-require("dotenv").config();
+import bcrypt from "bcrypt";
+import cloudinary from "cloudinary";
+import mongoose from "mongoose";
+import jwt from "jsonwebtoken";
+import multer from "multer";
+import fs from "fs";
+import dotenv from "dotenv";
 
-const User = require("../models/User");
-const checkAuth = require("../middleware/checkAuth");
+import User from "../models/User.js";
+import checkAuth from "../middleware/checkAuth.js";
+
+dotenv.config();
+
+const router = express.Router();
 
 // Cloudinary config
-cloudinary.config({
+cloudinary.v2.config({
   cloud_name: process.env.CLOUD_NAME,
   api_key: process.env.API_KEY,
   api_secret: process.env.API_SECRET,
-}
-);
+});
 
-// Multer config (store temporarily in /uploads)
+// Multer config
 const upload = multer({ dest: "uploads/" });
 
-// 📌 Upload route (for profile picture, etc.)
-Router.post("/upload", upload.single("file"), async (req, res) => {
+// 📌 Upload route
+router.post("/upload", upload.single("file"), async (req, res) => {
   try {
-    const uploaded = await cloudinary.uploader.upload(req.file.path);
-    fs.unlinkSync(req.file.path); // delete local file after upload
+    const uploaded = await cloudinary.v2.uploader.upload(req.file.path);
+    fs.unlinkSync(req.file.path);
 
     res.json({
       message: "File uploaded successfully",
@@ -40,17 +42,14 @@ Router.post("/upload", upload.single("file"), async (req, res) => {
 });
 
 // 📌 Signup route
-Router.post("/signup", async (req, res) => {
+router.post("/signup", async (req, res) => {
   try {
-    console.log("Signup body:", req.body);
-
     const { firstName, lastName, email, password } = req.body;
     if (!firstName || !lastName || !email || !password) {
       return res.status(400).json({ error: "All fields required" });
     }
- const existing = await User.findOne({ email });
 
-   
+    const existing = await User.findOne({ email });
     if (existing) return res.status(409).json({ error: "Already registered" });
 
     const hash = await bcrypt.hash(password, 10);
@@ -75,16 +74,13 @@ Router.post("/signup", async (req, res) => {
       },
     });
   } catch (err) {
-    console.error("Signup error:", err);
     return res.status(500).json({ error: err.message || "Server error" });
   }
 });
 
 // 📌 Login route
-// 📌 Login route (fixed)
-Router.post("/login", async (req, res) => {
+router.post("/login", async (req, res) => {
   try {
-    console.log("Login body:", req.body);
     const { email, password } = req.body;
     if (!email || !password)
       return res.status(400).json({ error: "Email & password required" });
@@ -117,10 +113,8 @@ Router.post("/login", async (req, res) => {
       },
     });
   } catch (err) {
-    console.error("Login error:", err);
     return res.status(500).json({ error: err.message || "Server error" });
   }
 });
 
-
-module.exports = Router;
+export default router;

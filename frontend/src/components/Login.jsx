@@ -17,7 +17,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:5000/api/user/login", formData);
+      const res = await axios.post("http://localhost:5001/api/users/login", formData);
 
       // ✅ Save token & user in localStorage
       localStorage.setItem("token", res.data.token);

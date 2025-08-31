@@ -1,12 +1,14 @@
-// server.js
-require('dotenv').config();
-const http = require('http');
-const app = require('./app');
-const mongoose = require('mongoose');
+// server.js (ESM version)
+import dotenv from "dotenv";
+import http from "http";
+import app from "./app.js";
+import mongoose from "mongoose";
 
-const port = process.env.PORT || 5000;
+dotenv.config();
+
+const port = process.env.PORT || 5001;
 const server = http.createServer(app);
 
 server.listen(port, () => {
-  console.log(`Server running on port ${port}`);
+  console.log(`✅ Server running on http://localhost:${port}`);
 });

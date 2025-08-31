@@ -1,6 +1,7 @@
 
-
 import mongoose from "mongoose";
+
+
 const songSchema = new mongoose.Schema({
   title: { type: String, required: true },
   artist: { type: String, required: true },
@@ -11,4 +12,5 @@ const songSchema = new mongoose.Schema({
   coverImage: { type: String } // song thumbnail/album art
 }, { timestamps: true });
 
-export default mongoose.model("Song", songSchema);
+const Song  = mongoose.model("Song", songSchema);
+export default Song;

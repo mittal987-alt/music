@@ -1,3 +1,7 @@
+
+import mongoose from "mongoose";
+
+
 const playlistSchema = new mongoose.Schema({
   name: { type: String, required: true },
   description: { type: String },
@@ -5,5 +9,5 @@ const playlistSchema = new mongoose.Schema({
   songs: [{ type: mongoose.Schema.Types.ObjectId, ref: "Song" }],
   coverImage: { type: String }
 }, { timestamps: true });
-
-export default mongoose.model("Playlist", playlistSchema);
+const Playlist = mongoose.model("Playlist", playlistSchema);
+export default Playlist;

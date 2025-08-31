@@ -1,3 +1,6 @@
+
+import mongoose from "mongoose";
+
 const artistSchema = new mongoose.Schema({
   name: { type: String, required: true },
   bio: { type: String },
@@ -6,5 +9,5 @@ const artistSchema = new mongoose.Schema({
   songs: [{ type: mongoose.Schema.Types.ObjectId, ref: "Song" }],
   albums: [{ type: mongoose.Schema.Types.ObjectId, ref: "Album" }]
 }, { timestamps: true });
-
-export default mongoose.model("Artist", artistSchema);
+const Artist = mongoose.model("Artist", artistSchema);
+export default Artist;
